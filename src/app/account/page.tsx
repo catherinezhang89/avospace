@@ -1,5 +1,4 @@
 'use client';
-
 import { useEffect, useRef, useState } from 'react';
 import { useRouter } from 'next/navigation';
 import { auth, db } from '@/lib/firebase';
@@ -31,6 +30,8 @@ export default function Account() {
     const [ rightSide, setRightSide ] = useState(')');
     const [ kao, setKao ] = useState('(^ᗜ^)');
 
+    const [postCount, setPostCount] = useState(0);
+
     useEffect(() => {
         const unsubscribe = onAuthStateChanged(auth, (firebaseUser) => {
             setUser(firebaseUser);
@@ -48,6 +49,8 @@ export default function Account() {
                     setUsername(data.username || 'this_person');
                     setBgColor(data.bgColor || '#ffffff');
                     setKao(data.kao || '(^ᗜ^)');
+                    setPostCount(data.postCount || 0);  
+
                     
                     // Set individual kaomoji parts
                     setAccessory(data.accessory || '');
@@ -164,6 +167,11 @@ export default function Account() {
                                     <h2 className="mb-3" style={{ wordWrap: 'break-word' }}>
                                         {username}
                                     </h2>
+                                    
+                                    {/* post count */} 
+                                    <p className="text-muted" style={{ fontSize: '1.1rem'}}>
+                                        Posts: {postCount}
+                                    </p>
                                     
                                     {/* Friends Icon */}
                                     <button 
