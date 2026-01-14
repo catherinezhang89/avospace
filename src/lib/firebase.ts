@@ -4,7 +4,7 @@ import { getAuth } from 'firebase/auth';
 import { getFirestore } from 'firebase/firestore';
 
 const firebaseConfig = {
-  apiKey: "AIzaSyBWYW0_o0iL9KcUEbaMq5KvGxHBL8KSJFs",
+  apiKey: process.env.NEXT_PUBLIC_FIREBASE_API_KEY,
   authDomain: "avospace-66be4.firebaseapp.com",
   projectId: "avospace-66be4",
   storageBucket: "avospace-66be4.firebasestorage.app",
